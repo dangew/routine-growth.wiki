@@ -40,3 +40,15 @@ http.exceptionHandling(exception -> exception
         response.getWriter().write("{\"message\": \"Unauthorized - token required\"}");
     })
 );
+```
+
+## Spring의 기본 설정인 form login을 어떻게 jwt로 바꾸는가?
+
+```java
+http
+  .formLogin(AbstractHttpConfigurer::disable)
+  .httpBasic(AbstractHttpConfigurer::disable)
+  .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+  .addFilterBefore(jwtFilter/* 커스텀한 jwt용 필터 */, UsernamePasswordAuthenticationFilter.class)
+  .exceptionHandling(...) // EntryPoint 설정
+```
